@@ -1,0 +1,58 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 7,
+    "uiRoutesDetected": 1,
+    "pagesAnalyzed": 1,
+    "message": "Generated from deep source analysis: 7 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "Verify / renders with title 'Sorim Technologies - Attendance Report' and expected content",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Sorim Technologies - Attendance Report"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Loading..."
+        },
+        {
+          "type": "assert_visible",
+          "text": "Are you sure you want to send report?"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "table"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Date"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Type"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Summary"
+        }
+      ]
+    }
+  ]
+}

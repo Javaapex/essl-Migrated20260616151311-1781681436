@@ -1,0 +1,235 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/attendance/fetch",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "POST",
+        "path": "/api/attendance/send-email",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/history",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/send-email-html",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/send-weekly-email-html",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/weekly-preview",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "html"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 64592,
+      "baseUrl": "http://localhost:64592"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 7,
+      "uiRoutesDetected": 1,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 7 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+    },
+    "tests": [
+      {
+        "name": "Verify / renders with title 'Sorim Technologies - Attendance Report' and expected content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sorim Technologies - Attendance Report"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Loading..."
+          },
+          {
+            "type": "assert_visible",
+            "text": "Are you sure you want to send report?"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Date"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Type"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Summary"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=58857",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v C:\\migrations\\workspace_restores\\0bfdc5bf-8ba6-44d8-8f90-903285582bde\\tests-20260617-072843-768c0ccd\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:58857",
+    "containerBaseUrl": "http://host.docker.internal:58857",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "skipped",
+    "message": "External validation (static_file_server server on http://localhost:64592): 0 tests run, 0 passed, 0 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 64592,
+      "baseUrl": "http://localhost:64592",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\migration_job_copies\\6e12f9de4a2e4839a4652eea5800b1c9-original\\src\\main\\resources\\static",
+      "message": "Static file server started on port 64592 serving src\\main\\resources\\static"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 1.727,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"0\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"0.04163999999999999\">\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "<testsuites id=\"\" name=\"\" tests=\"0\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"0.04163999999999999\">\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      }
+    ],
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:64592",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "skipped",
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "message": "External validation (static_file_server server on http://localhost:64592): 0 tests run, 0 passed, 0 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 1.727,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"0\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"0.04163999999999999\">\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "<testsuites id=\"\" name=\"\" tests=\"0\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"0.04163999999999999\">\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      }
+    ]
+  }
+}
